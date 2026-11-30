@@ -1,0 +1,10 @@
+name: ci
+on:
+  pull_request:
+  push:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -f FAIL ]; then echo "FAIL present"; exit 1; fi; echo ok
